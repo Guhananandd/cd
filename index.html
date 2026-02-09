@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Chocolate Day 🍫</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .chocolate {
+      position: absolute;
+      font-size: 22px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10%);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-amber-200 to-rose-200 min-h-screen flex items-center justify-center overflow-hidden">
+
+  <!-- Floating Chocolates -->
+  <script>
+    for (let i = 0; i < 25; i++) {
+      let chocolate = document.createElement("div");
+      chocolate.innerHTML = "🍫";
+      chocolate.className = "chocolate";
+      chocolate.style.left = Math.random() * 100 + "vw";
+      chocolate.style.animationDuration = Math.random() * 3 + 3 + "s";
+      chocolate.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(chocolate);
+    }
+  </script>
+
+  <!-- Main Card -->
+  <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md text-center z-10">
+    
+    <h1 class="text-3xl font-bold text-amber-800 mb-4">
+      Happy Chocolate Day 🍫❤️
+    </h1>
+
+    <p class="text-gray-700 text-lg mb-6">
+      Heyyyy babe's..<br>
+      <span class="font-semibold text-rose-500">
+        Life is sweeter when you share chocolates with someone you love❤️
+      </span>
+    </p>
+
+    <button
+      onclick="showLove()"
+      class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 rounded-full font-semibold transition">
+      For You ❤️
+    </button>
+
+    <!-- Hidden Message -->
+    <p id="loveMessage" class="hidden mt-6 text-lg text-rose-600 font-semibold">
+      🍫 This chocolate carries all my love, hugs, and smiles —  
+      just for you. You’re my sweetest habit.❤️ LYSM💗
+    </p>
+
+  </div>
+
+  <!-- Click Function -->
+  <script>
+    function showLove() {
+      document.getElementById("loveMessage").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
